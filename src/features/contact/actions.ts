@@ -32,7 +32,7 @@ export async function submitEnquiry(data: FormData): Promise<FormResult> {
   // The team reads every enquiry in English, whichever language the visitor used.
   const service =
     localizedCategories(en).find((category) => category.id === values.service)?.title ?? en.form.generalEnquiry;
-  const subject = `${SITE.name} enquiry — ${service}`;
+  const subject = `${SITE.name} enquiry: ${service}`;
   const text = [
     `New website enquiry (${SITE.name})`,
     `Service: ${service}`,

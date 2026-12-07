@@ -50,13 +50,13 @@ export async function Footer() {
           <div className="col-lg-12">
             <div className="footer-header">
               <div className="footer-logo">
-                <SiteLogo />
+                <SiteLogo alt={t.images.logo} />
               </div>
               <div className="footer-social-links">
                 <ul>
                   {SOCIAL_LINKS.map((social) => (
                     <li key={social.label}>
-                      <a href={social.href} aria-label={social.label}>
+                      <a href={social.href} aria-label={social.label} title={social.label} target="_blank" rel="noopener noreferrer">
                         <i className={social.icon} aria-hidden="true" />
                       </a>
                     </li>
@@ -71,9 +71,9 @@ export async function Footer() {
               <div className="footer-links footer-contact-box">
                 <ul>
                   <ContactRow icon="fa-solid fa-phone">
-                    <a href={CONTACT_INFO.phone.href}>{CONTACT_INFO.phone.label}</a>
-                    {" / "}
-                    <a href={CONTACT_INFO.altPhone.href}>{CONTACT_INFO.altPhone.label}</a>
+                    {t.common.phoneSales}: <a href={CONTACT_INFO.phone.href}>{CONTACT_INFO.phone.label}</a>
+                    <br />
+                    {t.common.phoneSite}: <a href={CONTACT_INFO.altPhone.href}>{CONTACT_INFO.altPhone.label}</a>
                   </ContactRow>
                   <ContactRow icon="fa-brands fa-telegram">
                     <a href={CONTACT_INFO.telegram}>{t.contactBand.telegram}</a>

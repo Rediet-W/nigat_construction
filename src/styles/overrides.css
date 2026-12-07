@@ -7,6 +7,8 @@
 /* Inter is self-hosted through next/font (see app/layout.tsx). */
 :root {
   --default-font: var(--font-inter), "Inter", var(--font-ethiopic), sans-serif;
+  /* Display face for headings, buttons, menu and labels (see nigat.css Typography). */
+  --heading-font: var(--font-archivo), "Archivo", var(--font-ethiopic), sans-serif;
 }
 
 /*

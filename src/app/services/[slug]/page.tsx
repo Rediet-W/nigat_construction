@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { PageHeader } from "@/components/layout/PageHeader";
-import { ROUTES } from "@/constants/routes";
+import { ROUTES, serviceCategoryHref } from "@/constants/routes";
 import { SERVICE_CATEGORIES } from "@/constants/services";
 import { ContactBand } from "@/features/contact/sections/ContactBand";
 import { CategoryDetail } from "@/features/services/sections/CategoryDetail";
@@ -33,7 +33,12 @@ async function findCategory(slug: string) {
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { category } = await findCategory((await params).slug);
-  return category ? { title: category.title, description: category.summary } : {};
+  if (!category) return {};
+  return {
+    title: category.title,
+    description: category.summary,
+    alternates: { canonical: serviceCategoryHref(category.id) },
+  };
 }
 
 /** One service category: banner → details and included services → how we work → contact band. */

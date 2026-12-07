@@ -20,7 +20,7 @@ export async function CategoryDetail({ category, others }: CategoryDetailProps) 
         <div className="row">
           <div className="col-lg-8">
             <figure className="category-detail-image image-anime reveal">
-              <Image src={category.image} alt="" width={1200} height={750} sizes="(min-width: 992px) 66vw, 100vw" />
+              <Image src={category.image} alt={category.imageAlt} width={1200} height={800} sizes="(min-width: 992px) 66vw, 100vw" />
             </figure>
             <p className="category-detail-lead wow fadeInUp">{category.description}</p>
             <h2 className="category-detail-heading wow fadeInUp">{t.includedTitle}</h2>

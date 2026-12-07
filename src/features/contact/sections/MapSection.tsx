@@ -1,5 +1,5 @@
 import { SectionTitle } from "@/components/ui/SectionTitle";
-import { MAP_EMBED_URL } from "@/constants/site";
+import { MAP_DIRECTIONS_URL, MAP_EMBED_URL } from "@/constants/site";
 import { getDictionary } from "@/i18n/server";
 
 /** Contact page map. The pinned place is set by MAP_COORDINATES in src/constants/site.ts. */
@@ -15,6 +15,17 @@ export async function MapSection() {
         </div>
         <div className="row">
           <div className="col-lg-12">
+            <div className="map-address wow fadeInUp" data-wow-delay="0.2s">
+              <p>
+                <i className="fa-solid fa-location-dot" aria-hidden="true" />
+                <span>
+                  <strong>{t.map.addressLabel}:</strong> {t.common.address}
+                </span>
+              </p>
+              <a href={MAP_DIRECTIONS_URL} className="readmore-btn" target="_blank" rel="noopener noreferrer">
+                {t.map.directions}
+              </a>
+            </div>
             <div className="google-map-iframe wow fadeInUp" data-wow-delay="0.4s">
               <iframe
                 src={MAP_EMBED_URL}

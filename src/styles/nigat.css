@@ -15,6 +15,187 @@
   color: var(--white-color);
 }
 
+/* ------------------------------------------------------------- Typography */
+
+/*
+ * One type system for the whole site (Inter for Latin, Noto Sans Ethiopic for
+ * Amharic, see app/layout.tsx):
+ *   - casing comes from the copy, never from CSS. The template's
+ *     `text-transform: capitalize` turned "Get a Quote" into "Get A Quote" and
+ *     has no meaning in Amharic. Buttons, menu items and eyebrows are written in
+ *     Title Case; headings and body text in sentence case.
+ *   - readable line lengths and line heights; headings balance their lines.
+ */
+/*
+ * Two Latin faces: Archivo (sturdy, industrial) for headings, buttons, menu
+ * and labels; Inter for running text and form fields. Amharic falls through to
+ * Noto Sans Ethiopic in both stacks.
+ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.btn-default,
+.readmore-btn,
+.section-sub-title,
+.main-menu ul li a,
+.slicknav_nav li a,
+.site-logo-text,
+.service-bento-title,
+.service-row-number,
+.process-step-number,
+.story-milestone-year,
+.footer-group-no,
+.lang-switcher button {
+  font-family: var(--heading-font);
+}
+
+/* Archivo is wider than Inter: slightly tighter tracking keeps headings compact. */
+h1,
+h2,
+.section-title h1,
+.section-title h2,
+.page-header-box h1 {
+  letter-spacing: -0.025em;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+
+.btn-default,
+.readmore-btn {
+  letter-spacing: 0.01em;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.btn-default,
+.readmore-btn,
+.main-menu ul li a,
+.slicknav_nav li a,
+.slicknav_nav .slicknav_row .slicknav_parent-label,
+.page-header-box ol li.breadcrumb-item {
+  text-transform: none;
+}
+
+h1,
+h2,
+h3,
+.service-bento-title {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* Running text: the template's body line-height is 1em, too tight for lists and wrapped lines. */
+.category-detail-list li,
+.value-list li,
+.process-step p,
+.mission-vision-item p,
+.footer-links ul li,
+.service-bento-summary,
+.contact-channel-hours {
+  line-height: 1.6em;
+}
+
+.section-title p,
+.page-header-intro,
+.category-detail-lead {
+  max-width: 62ch;
+}
+
+.section-title-center p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Phone numbers line up and read as numbers. */
+.contact-channel-value,
+.footer-contact-box a[href^="tel:"] {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.page-header-intro {
+  font-size: 18px;
+  line-height: 1.6em;
+}
+
+/*
+ * Amharic: Ge'ez letters are taller and denser than Latin ones, so they need
+ * more line height, no negative tracking and slightly smaller display sizes.
+ */
+html[lang="am"] body {
+  line-height: 1.3em;
+}
+
+html[lang="am"] h1,
+html[lang="am"] h2,
+html[lang="am"] h3,
+html[lang="am"] h4,
+html[lang="am"] .section-title h1,
+html[lang="am"] .section-title h2,
+html[lang="am"] .page-header-box h1 {
+  letter-spacing: 0;
+  line-height: 1.3em;
+}
+
+html[lang="am"] p,
+html[lang="am"] li {
+  line-height: 1.8em;
+}
+
+html[lang="am"] .section-title h1 {
+  font-size: 60px;
+}
+
+html[lang="am"] .section-title h2 {
+  font-size: 40px;
+}
+
+html[lang="am"] .page-header-box h1 {
+  font-size: 52px;
+}
+
+html[lang="am"] .btn-default,
+html[lang="am"] .readmore-btn {
+  line-height: 1.3em;
+}
+
+@media (max-width: 991px) {
+  html[lang="am"] .section-title h1 {
+    font-size: 42px;
+  }
+
+  html[lang="am"] .section-title h2,
+  html[lang="am"] .page-header-box h1 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 767px) {
+  html[lang="am"] .section-title h1 {
+    font-size: 32px;
+  }
+
+  html[lang="am"] .section-title h2,
+  html[lang="am"] .page-header-box h1 {
+    font-size: 26px;
+  }
+}
+
 /* The template's `.reveal` makes figures inline-flex (shrink-to-fit); these fill their column. */
 .home-intro-image,
 .service-row-image,
@@ -24,26 +205,72 @@
   display: block;
 }
 
-/* ------------------------------------------------------------------- Hero */
+/* ------------------------------------------------- Hero and page banners */
 
+/*
+ * Every page opens with a full-screen banner: the height of the window,
+ * never shorter than 560px (content must fit) and never taller than 920px
+ * (on very tall screens the next section should still peek in).
+ * `svh` = the small viewport height, so mobile browser bars don't cause a jump.
+ * The photo fills the banner (`cover`); on landscape screens close to 16:9 the
+ * whole photo is visible, on phones the sides are trimmed around the focal
+ * point set per page (PageHeader `imagePosition`).
+ */
+.hero,
+.page-header {
+  --banner-height: clamp(560px, 100vh, 920px);
+  display: flex;
+  min-height: var(--banner-height);
+  background-color: var(--primary-color);
+}
+
+@supports (height: 100svh) {
+  .hero,
+  .page-header {
+    --banner-height: clamp(560px, 100svh, 920px);
+  }
+}
+
+.hero > .container,
+.page-header > .container {
+  width: 100%;
+}
+
+/* Home: content centred in the screen, below the overlaid header (~110px). */
 .hero {
-  padding-bottom: 160px;
+  align-items: center;
+  padding: 140px 0 80px;
 }
 
 .hero-content-body .hero-secondary-link {
   color: var(--white-color);
 }
 
-/* ----------------------------------------------------------- Page header */
-
-/* Shorter inner-page banner so each page ends within 3 to 4 scrolls. */
+/* Inner pages: title anchored to the bottom, photo visible above it. */
 .page-header {
-  padding: 220px 0 110px;
+  align-items: flex-end;
+  padding: 140px 0 90px;
+  background-image: none;
+}
+
+.page-header .page-header-image {
+  z-index: 0;
+  object-fit: cover;
 }
 
 @media (max-width: 991px) {
+  .hero {
+    padding: 120px 0 60px;
+  }
+
   .page-header {
-    padding: 170px 0 80px;
+    padding: 120px 0 60px;
+  }
+
+  /* Phones: stronger bottom shade so the title reads over any part of the photo. */
+  .page-header::before {
+    background:
+      linear-gradient(180deg, rgba(18, 34, 59, 0.45) 0%, rgba(18, 34, 59, 0.1) 35%, rgba(18, 34, 59, 0.85) 100%);
   }
 }
 
@@ -83,8 +310,8 @@
 
 .home-intro-image img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 
 .home-intro-stats {
@@ -250,10 +477,11 @@
   overflow: hidden;
 }
 
+/* Whole photo, never cropped: the image keeps its own shape. */
 .service-row-image img {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 
 .service-row-number {
@@ -509,13 +737,20 @@
   line-height: 1.5em;
 }
 
-/* Honeypot: off-screen for people, still in the form for bots. */
+/* Honeypot: invisible and unreachable for people, still in the form for bots. */
 .form-honeypot {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ---------------------------------------------------------- Category page */
@@ -528,8 +763,8 @@
 
 .category-detail-image img {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 
 .category-detail-lead {
@@ -633,8 +868,8 @@
 
 .about-story-image img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 
 .story-timeline {
@@ -671,8 +906,8 @@
 
 .story-milestone-image img {
   width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 
 .story-milestone-year {
@@ -711,8 +946,8 @@
 
 .mission-vision-image img {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 
 .mission-vision-list {
@@ -765,13 +1000,93 @@
     margin: 0 0 40px;
   }
 
-  .mission-vision-image img {
-    aspect-ratio: 16 / 10;
-  }
 }
 
 @media (max-width: 575px) {
   .value-list {
     grid-template-columns: 1fr;
   }
+}
+
+/* ------------------------------------------- Uncropped photos on small screens */
+
+/* Portrait photos keep their full shape, so cap their width to avoid a screen-tall image. */
+@media (max-width: 991px) {
+  .service-row-image,
+  .category-detail-image,
+  .mission-vision-image,
+  .about-story-image {
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* ------------------------------------------------------ Contact page: address */
+
+.map-address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px 30px;
+  margin-bottom: 25px;
+}
+
+.map-address p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  line-height: 1.5em;
+}
+
+.map-address p i {
+  color: var(--accent-color);
+  font-size: 18px;
+}
+
+.map-address strong {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/*
+ * Tall (portrait) photos are scaled down to a maximum height instead of being
+ * cropped; the photo is centred in its column and keeps its rounded corners.
+ */
+.service-row-image,
+.category-detail-image,
+.mission-vision-image {
+  display: flex;
+  justify-content: center;
+  border-radius: 0;
+}
+
+.service-row-image img,
+.category-detail-image img,
+.mission-vision-image img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 640px;
+  border-radius: 8px;
+}
+
+@media (max-width: 991px) {
+  .service-row-image img,
+  .category-detail-image img,
+  .mission-vision-image img {
+    max-height: 520px;
+  }
+}
+
+/* Label above number in the contact channels: give each line room. */
+.contact-channel-text {
+  gap: 3px;
+}
+
+.contact-channel-label,
+.contact-channel-value {
+  line-height: 1.3em;
 }

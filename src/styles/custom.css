@@ -724,21 +724,21 @@ header.main-header .header-sticky.active {
 }
 
 .navbar-toggle
-  a.slicknav_btn.slicknav_open
+  .slicknav_btn.slicknav_open
   .slicknav_icon
   span.slicknav_icon-bar:nth-child(1) {
   transform: rotate(-45deg) translate(-5px, 5px);
 }
 
 .navbar-toggle
-  a.slicknav_btn.slicknav_open
+  .slicknav_btn.slicknav_open
   .slicknav_icon
   span.slicknav_icon-bar:nth-child(2) {
   opacity: 0;
 }
 
 .navbar-toggle
-  a.slicknav_btn.slicknav_open
+  .slicknav_btn.slicknav_open
   .slicknav_icon
   span.slicknav_icon-bar:nth-child(3) {
   transform: rotate(45deg) translate(-5px, -5px);
@@ -2603,7 +2603,7 @@ header.main-header .header-sticky.active {
 
 .page-header {
   position: relative;
-  background-image: url("/images/page-header-african-crew.jpg");
+  background-image: url("/images/page-hero.jpg");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;

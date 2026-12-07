@@ -24,6 +24,8 @@ export interface ServiceCategory {
   /** A short paragraph, shown on the services page and the category page. */
   description: string;
   image: string;
+  /** What the photo shows (alt text). */
+  imageAlt: string;
   /** Ids from SERVICES, shown as tags. */
   serviceIds: readonly string[];
 }

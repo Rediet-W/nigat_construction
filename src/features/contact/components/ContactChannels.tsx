@@ -8,7 +8,8 @@ import { getDictionary } from "@/i18n/server";
 export async function ContactChannels({ showEmail = false }: { showEmail?: boolean }) {
   const t = await getDictionary();
   const channels = [
-    { icon: "fa-solid fa-phone", label: t.contactBand.callUs, value: CONTACT_INFO.phone.label, href: CONTACT_INFO.phone.href },
+    { icon: "fa-solid fa-phone", label: `${t.contactBand.callUs} (${t.common.phoneSales})`, value: CONTACT_INFO.phone.label, href: CONTACT_INFO.phone.href },
+    { icon: "fa-solid fa-helmet-safety", label: `${t.contactBand.callUs} (${t.common.phoneSite})`, value: CONTACT_INFO.altPhone.label, href: CONTACT_INFO.altPhone.href },
     { icon: "fa-brands fa-telegram", label: t.contactBand.telegram, value: CONTACT_INFO.phone.label, href: CONTACT_INFO.telegram },
     { icon: "fa-brands fa-whatsapp", label: t.contactBand.whatsapp, value: CONTACT_INFO.phone.label, href: CONTACT_INFO.whatsapp },
     ...(showEmail

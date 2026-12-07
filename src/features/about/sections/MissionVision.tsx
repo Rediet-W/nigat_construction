@@ -7,7 +7,8 @@ import { wowDelay } from "@/lib/animation";
 
 /** Split layout: a large photo on one side, Mission / Vision / Values stacked on the other. */
 export async function MissionVision() {
-  const t = (await getDictionary()).missionVision;
+  const dict = await getDictionary();
+  const t = dict.missionVision;
 
   return (
     <div className="mission-vision light-section">
@@ -15,7 +16,7 @@ export async function MissionVision() {
         <div className="row align-items-center">
           <div className="col-lg-5">
             <figure className="mission-vision-image image-anime reveal">
-              <Image src={MEDIA.missionImage} alt="" width={900} height={1100} sizes="(min-width: 992px) 40vw, 100vw" />
+              <Image src={MEDIA.missionImage} alt={dict.images.mission} width={1000} height={1781} sizes="(min-width: 992px) 40vw, 100vw" />
             </figure>
           </div>
           <div className="col-lg-7">

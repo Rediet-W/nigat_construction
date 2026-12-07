@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useContext, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 
 import { MAIN_NAVIGATION } from "@/constants/navigation";
 import { groupNavigation } from "@/constants/nigat-group";
@@ -42,33 +42,18 @@ export function MobileMenuProvider({ children }: { children: ReactNode }) {
   return <MobileMenuContext.Provider value={value}>{children}</MobileMenuContext.Provider>;
 }
 
-/** Activates on Enter/Space like a native button (SlickNav used an <a role="button">). */
-function onActivateKey(action: () => void) {
-  return (event: KeyboardEvent) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      action();
-    }
-  };
-}
-
+/** A real <button> (SlickNav used <a href="#">, which crawlers report as a dead link). */
 export function MobileMenuToggle() {
   const { open, toggle } = useMobileMenu();
   const { dict } = useI18n();
   return (
-    <a
-      href="#"
+    <button
+      type="button"
       aria-haspopup="true"
       aria-expanded={open}
       aria-label={dict.common.toggleMenu}
-      role="button"
-      tabIndex={0}
       className={`slicknav_btn ${open ? "slicknav_open" : "slicknav_collapsed"}`}
-      onClick={(event) => {
-        event.preventDefault();
-        toggle();
-      }}
-      onKeyDown={onActivateKey(toggle)}
+      onClick={toggle}
     >
       <span className="slicknav_menutxt" />
       <span className="slicknav_icon slicknav_no-text">
@@ -76,7 +61,7 @@ export function MobileMenuToggle() {
         <span className="slicknav_icon-bar" />
         <span className="slicknav_icon-bar" />
       </span>
-    </a>
+    </button>
   );
 }
 

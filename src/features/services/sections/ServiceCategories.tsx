@@ -32,7 +32,7 @@ export async function ServiceCategories() {
             className={index % 2 ? "service-row service-row-reverse" : "service-row"}
           >
             <figure className="service-row-image image-anime reveal">
-              <Image src={category.image} alt="" width={1200} height={800} sizes="(min-width: 992px) 50vw, 100vw" />
+              <Image src={category.image} alt={category.imageAlt} width={1200} height={800} sizes="(min-width: 992px) 50vw, 100vw" />
             </figure>
             <div className="service-row-content wow fadeInUp">
               <span className="service-row-number">{String(index + 1).padStart(2, "0")}</span>

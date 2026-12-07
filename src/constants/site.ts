@@ -11,6 +11,7 @@ export const SITE = {
 /**
  * CONFIRM WITH NIGAT: phone numbers, email, address and hours.
  * The email is a Gmail address; switch to a company-domain address when one exists.
+ * phone = Sales line, altPhone = Site & projects line (labels in the dictionaries: common.phoneSales / phoneSite).
  */
 export const CONTACT_INFO = {
   phone: { label: "0995 888 882", href: "tel:+251995888882" },
@@ -29,7 +30,7 @@ export const CONTACT_INFO = {
 export const VERIFIED_STATS: readonly Stat[] = [];
 
 /**
- * Office pin on the Contact page map — edit these to move it.
+ * Office pin on the Contact page map: edit these to move it.
  * Get coordinates in Google Maps by right-clicking the spot and clicking the
  * numbers at the top of the menu (they are copied as "latitude, longitude").
  * Current spot: plus code 2Q8M+2M5, Addis Ababa.
@@ -40,3 +41,5 @@ export const MAP_ZOOM = 17;
 
 /** Embeddable Google Maps URL for MAP_COORDINATES. */
 export const MAP_EMBED_URL = `https://www.google.com/maps?q=${MAP_COORDINATES}&z=${MAP_ZOOM}&output=embed`;
+/** Opens Google Maps with directions to MAP_COORDINATES (app on phones). */
+export const MAP_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${MAP_COORDINATES}`;

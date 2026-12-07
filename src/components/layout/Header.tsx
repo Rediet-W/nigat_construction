@@ -18,7 +18,7 @@ export async function Header() {
           <nav className="navbar navbar-expand-lg">
             <div className="container">
               <Link className="navbar-brand" href={ROUTES.home} aria-label={SITE.name}>
-                <SiteLogo preload />
+                <SiteLogo preload alt={t.images.logo} />
               </Link>
 
               <div className="collapse navbar-collapse main-menu">
@@ -28,7 +28,7 @@ export async function Header() {
                 <GroupSwitcher />
                 <div className="header-btn">
                   <Link href={ROUTES.contact} className="btn-default btn-highlighted">
-                    {t.common.getQuote}
+                    {t.common.requestQuote}
                   </Link>
                 </div>
               </div>

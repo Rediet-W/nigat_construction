@@ -22,14 +22,15 @@ export const am: Dictionary = {
     language: "ቋንቋ",
     home: "መነሻ",
     breadcrumb: "የገጽ መንገድ",
-    getQuote: "የዋጋ ግምት ይጠይቁ",
     requestQuote: "የዋጋ ግምት ይጠይቁ",
     toggleMenu: "ምናሌ ክፈት/ዝጋ",
     backToTop: "ወደ ላይ ተመለስ",
     learnMore: "ተጨማሪ ይመልከቱ",
     allServices: "ሁሉም አገልግሎቶች",
-    address: "አዲስ አበባ",
-    hours: "ከጠዋቱ 3:00 – ከቀኑ 11:00 ሰዓት",
+    address: "አዲስ አበባ፣ ኢትዮጵያ",
+    hours: "ከሰኞ እስከ ቅዳሜ፣ ከጠዋቱ 3:00 እስከ ቀኑ 11:00 ሰዓት",
+    phoneSales: "ሽያጭ",
+    phoneSite: "ሳይት እና ፕሮጀክቶች",
     copyright: "የቅጂ መብት © 2026 Nigat Fanawi Trading PLC። መብቱ በሕግ የተጠበቀ ነው።",
   },
   nav: {
@@ -43,7 +44,7 @@ export const am: Dictionary = {
     ourServices: "አገልግሎቶቻችን",
   },
   group: {
-    tagline: "Nigat Fanawi Trading PLC — አንድ እናት ኩባንያ፣ ሦስት ዘርፎች።",
+    tagline: "Nigat Fanawi Trading PLC፤ አንድ እናት ኩባንያ፣ ሦስት ዘርፎች።",
     youAreHere: "እዚህ ነዎት",
     sectors: "የንጋት ግሩፕ ዘርፎች",
   },
@@ -55,7 +56,6 @@ export const am: Dictionary = {
     message: "ስለ ፕሮጀክትዎ ይንገሩን (ቦታ፣ መጠን፣ ጊዜ)",
     send: "ጥያቄ ላክ",
     sending: "በመላክ ላይ…",
-    honeypot: "ይህን መስክ ባዶ ይተዉት",
     errors: {
       name: "እባክዎ ስምዎን ያስገቡ።",
       phone: "እባክዎ ትክክለኛ ስልክ ቁጥር ያስገቡ፤ ለምሳሌ 0911 234 567።",
@@ -78,6 +78,8 @@ export const am: Dictionary = {
     title: "አዲስ አበባ የሚገኘውን ቢሮአችንን ይጎብኙ",
     description: "የሚመለከተው ሰው እንዲጠብቅዎ እባክዎ ከመምጣትዎ በፊት ይደውሉ።",
     iframeTitle: "የቢሮአችን መገኛ በጉግል ካርታ",
+    addressLabel: "አድራሻ",
+    directions: "አቅጣጫ ያግኙ",
   },
   hero: {
     subtitle: "ንጋት ፋናዊ ኮንስትራክሽን · አዲስ አበባ",
@@ -119,7 +121,7 @@ export const am: Dictionary = {
     otherTitle: "ሌሎች አገልግሎቶች",
   },
   contactBand: {
-    subtitle: "የዋጋ ግምት ያግኙ",
+    subtitle: "የዋጋ ግምት ይጠይቁ",
     title: "ስለ ፕሮጀክትዎ ይንገሩን",
     description:
       "ይደውሉልን፣ በቴሌግራም ወይም በዋትስአፕ መልእክት ይላኩ፣ ወይም አጭሩን ቅጽ ይሙሉ፤ በአንድ የሥራ ቀን ውስጥ መልሰን እንደውላለን።",
@@ -130,7 +132,7 @@ export const am: Dictionary = {
   },
   story: {
     subtitle: "ታሪካችን",
-    title: "በአዲስ አበባ የተገነባ",
+    title: "ከመጀመሪያው የሳይት ጉብኝት እስከ ርክክብ",
     paragraphs: [
       "ንጋት ፋናዊ ኮንስትራክሽን በግንባታ፣ በተሽከርካሪ ማስመጣት እና በወጪ ንግድ የሚሠራው የኢትዮጵያው ኩባንያ Nigat Fanawi Trading PLC አካል ነው።",
       "የግንባታ ቡድናችን አንድን ሕንፃ ለአገልግሎት ዝግጁ በሚያደርጉት የማጠናቀቂያ እና የውስጥ ዝግጅት ሥራዎች ላይ ያተኩራል፤ ኮርኒስ፣ ወለል፣ ግድግዳ፣ የእንጨት ሥራ እና እድሳት።",
@@ -158,6 +160,15 @@ export const am: Dictionary = {
     description: "የሚፈልጉት ገጽ የለም።",
     back: "ወደ መነሻ ገጽ ይመለሱ",
   },
+  images: {
+    logo: "የንጋት ፋናዊ ኮንስትራክሽን አርማ",
+    pageHeader: "ፀሐይ ስትጠልቅ በአዲስ አበባ የግንባታ ሳይት ላይ ያለ ታወር ክሬን",
+    servicesHeader: "የራስ ቁር ያደረጉ የሳይት መሐንዲሶች በግንባታ ሳይት ላይ ንድፍ ሲመለከቱ",
+    contactHeader: "በትልቅ የግንባታ ሳይት ላይ የሚሠሩ የአፈር ቁፋሮ ማሽኖች እና ሠራተኞች",
+    share: "ንጋት ፋናዊ ኮንስትራክሽን፤ በአዲስ አበባ ያለ የግንባታ ሳይት",
+    mission: "የራስ ቁር ያደረገ ግንበኛ በሳይት ላይ እንጨት ሲደረድር",
+    notFound: "ሁለት የግንባታ ሠራተኞች ያሉበት የ404 ስህተት ገጽ ምስል",
+  },
   content: {
     services: {
       "gypsum-board-ceiling-partition-works": { title: "የጂፕሰም ቦርድ ኮርኒስ እና የክፍል መከፋፈያ ሥራዎች" },
@@ -167,7 +178,6 @@ export const am: Dictionary = {
       "reception-areas-feature-walls": { title: "የእንግዳ መቀበያ ቦታዎች እና የማስዋቢያ ግድግዳዎች" },
       "porcelain-ceramic-tile-works": { title: "የፖርሲሊን እና የሴራሚክ ንጣፍ ሥራዎች" },
       "epoxy-flooring-systems": { title: "የኢፖክሲ ወለል ሥርዓቶች" },
-      "flooring-solutions": { title: "የወለል መፍትሄዎች" },
       "wall-cladding-systems": { title: "የግድግዳ ክላዲንግ ሥርዓቶች" },
       "hollow-concrete-block-wall-construction": { title: "የሆሎው ኮንክሪት ብሎኬት (HCB) ግድግዳ ግንባታ" },
       "custom-furnishing-joinery-works": { title: "ልዩ የቤት ዕቃ እና የእንጨት ሥራዎች" },
@@ -186,24 +196,28 @@ export const am: Dictionary = {
       "interior-finishing": {
         title: "ኮርኒስ እና የውስጥ ማጠናቀቂያ",
         summary: "የጂፕሰም እና የማስዋቢያ ኮርኒሶች፣ መከፋፈያዎች፣ ቀለም እና የአኮስቲክ ሥራዎች።",
+        imageAlt: "ስካፎልዲንግ ባለው በግንባታ ላይ ባለ ሕንፃ ውስጥ የራስ ቁር ያደረገ ሠራተኛ",
         description:
           "ባዶ ሕንፃዎችን ወደ ተጠናቀቁ ክፍሎች እንለውጣለን፤ የጂፕሰም ቦርድ ኮርኒሶች እና መከፋፈያዎች፣ የማስዋቢያ ኮርኒሶች፣ ቀለም እና የማስዋቢያ ግድግዳዎች፣ እንዲሁም ለቢሮዎች፣ ለስብሰባ ክፍሎች እና ለቤቶች የአኮስቲክ ሥራዎች።",
       },
       "floors-and-walls": {
         title: "ወለል እና ግድግዳ",
         summary: "የፖርሲሊን እና የሴራሚክ ንጣፍ፣ የኢፖክሲ ወለል፣ የግድግዳ ክላዲንግ እና የHCB ግድግዳ።",
+        imageAlt: "ከብሎኬት ግድግዳ አጠገብ ፍርስራሽ የሚያጸዱ ሠራተኞች",
         description:
           "በማንኛውም ሕንፃ ውስጥ ከፍተኛ ጫና የሚደርስባቸው ወለል እና ግድግዳ ናቸው። የፖርሲሊን እና የሴራሚክ ንጣፎችን እናነጥፋለን፣ የኢፖክሲ እና ሌሎች የወለል ሥርዓቶችን እንገጥማለን፣ የውስጥ እና የውጭ ግድግዳ ክላዲንግ እንሠራለን፣ የሆሎው ኮንክሪት ብሎኬት ግድግዳዎችን እንገነባለን።",
       },
       "joinery-glass-metal": {
         title: "የእንጨት፣ የመስታወት እና የብረት ሥራዎች",
         summary: "ልዩ የቤት ዕቃዎች፣ የመስታወት መከፋፈያዎች፣ የአሉሚኒየም በሮች እና መስኮቶች፣ እና የሱቅ ዝግጅት።",
+        imageAlt: "በሥራ ጠረጴዛ ላይ ባለ እንጨት ላይ ምልክት የሚያደርግ አናጢ",
         description:
           "ለቦታዎ በልኬት የሚሠሩ ሥራዎች፤ ልዩ የቤት ዕቃ እና የእንጨት ሥራ፣ የመስታወት መከፋፈያዎች እና በሮች፣ የአሉሚኒየም በሮች እና መስኮቶች፣ የብረታ ብረት ሥራ እንዲሁም ሙሉ የሱቅ እና የቢሮ ዝግጅት።",
       },
       "renovation-building-services": {
         title: "እድሳት እና የሕንፃ አገልግሎቶች",
         summary: "እድሳት፣ የኤሌክትሪክ እና የቧንቧ ሥራዎች፣ ዲዛይን እና የፕሮጀክት አስተዳደር።",
+        imageAlt: "በብረት ዘንጎች መካከል ፈገግ ያለ የራስ ቁር ያደረገ ሠራተኛ",
         description:
           "ለትላልቅ ሥራዎች ሙሉውን ፕሮጀክት እንመራለን፤ እድሳት እና ማሻሻያ፣ የኤሌክትሪክ እና የቧንቧ ተከላ፣ የሜካኒካል፣ የኤሌክትሪክ እና የቧንቧ ሥራዎች ቅንጅት፣ የቦታ እቅድ እና የውጭ አረንጓዴ ልማት።",
       },

@@ -14,7 +14,6 @@ export const SERVICES: readonly Service[] = [
   { id: "reception-areas-feature-walls", title: "Reception Areas & Feature Walls" },
   { id: "porcelain-ceramic-tile-works", title: "Porcelain & Ceramic Tile Works" },
   { id: "epoxy-flooring-systems", title: "Epoxy Flooring Systems" },
-  { id: "flooring-solutions", title: "Flooring Solutions" },
   { id: "wall-cladding-systems", title: "Wall Cladding Systems" },
   { id: "hollow-concrete-block-wall-construction", title: "Hollow Concrete Block (HCB) Wall Construction" },
   { id: "custom-furnishing-joinery-works", title: "Custom Furnishing & Joinery Works" },
@@ -43,6 +42,7 @@ export const SERVICE_CATEGORIES: readonly ServiceCategory[] = [
     description:
       "We turn bare structures into finished rooms: gypsum board ceilings and partitions, decorative ceilings, painting and feature walls, and acoustic treatment for offices, meeting rooms and homes.",
     image: MEDIA.services["interior-finishing"],
+    imageAlt: "Worker in a hard hat inside a building under construction, with scaffolding",
     serviceIds: [
       "gypsum-board-ceiling-partition-works",
       "false-ceiling-decorative-ceiling-systems",
@@ -58,10 +58,10 @@ export const SERVICE_CATEGORIES: readonly ServiceCategory[] = [
     description:
       "Floors and walls take the most wear in any building. We lay porcelain and ceramic tiles, install epoxy and other floor systems, fit interior and exterior wall cladding, and build hollow concrete block walls.",
     image: MEDIA.services["floors-and-walls"],
+    imageAlt: "Workers clearing rubble beside a concrete block wall",
     serviceIds: [
       "porcelain-ceramic-tile-works",
       "epoxy-flooring-systems",
-      "flooring-solutions",
       "wall-cladding-systems",
       "hollow-concrete-block-wall-construction",
     ],
@@ -73,6 +73,7 @@ export const SERVICE_CATEGORIES: readonly ServiceCategory[] = [
     description:
       "Made-to-measure work that fits your space: custom furniture and joinery, glass partitions and doors, aluminium doors and windows, metalwork, and complete shop and office fit-outs.",
     image: MEDIA.services["joinery-glass-metal"],
+    imageAlt: "Carpenter marking a timber board at a workbench",
     serviceIds: [
       "custom-furnishing-joinery-works",
       "glass-partition-door-systems",
@@ -88,6 +89,7 @@ export const SERVICE_CATEGORIES: readonly ServiceCategory[] = [
     description:
       "For larger jobs we manage the whole project: renovation and refurbishment, electrical and plumbing installation, coordination of mechanical, electrical and plumbing trades, space planning, and landscaping outside.",
     image: MEDIA.services["renovation-building-services"],
+    imageAlt: "Smiling worker in a hard hat among steel reinforcement bars",
     serviceIds: [
       "renovation-refurbishment-services",
       "electrical-installation-works",

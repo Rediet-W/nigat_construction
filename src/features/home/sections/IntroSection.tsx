@@ -22,7 +22,7 @@ export async function IntroSection() {
         <div className="row align-items-center">
           <div className="col-lg-6">
             <figure className="home-intro-image image-anime reveal">
-              <Image src={MEDIA.aboutImage} alt="" width={1200} height={900} sizes="(min-width: 992px) 50vw, 100vw" />
+              <Image src={MEDIA.aboutImage} alt={dict.images.logo} width={385} height={230} sizes="(min-width: 992px) 50vw, 100vw" />
             </figure>
           </div>
           <div className="col-lg-6">

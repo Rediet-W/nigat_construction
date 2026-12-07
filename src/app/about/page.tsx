@@ -5,7 +5,7 @@ import { OurStory } from "@/features/about/sections/OurStory";
 import { ContactBand } from "@/features/contact/sections/ContactBand";
 import { getDictionary, pageMetadata } from "@/i18n/server";
 
-export const generateMetadata = pageMetadata("about");
+export const generateMetadata = pageMetadata("about", ROUTES.about);
 
 /** About: short banner → our story → mission / vision / values → contact band. */
 export default async function AboutPage() {

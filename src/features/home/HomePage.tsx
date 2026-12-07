@@ -12,7 +12,7 @@ export function HomePage() {
   return (
     <>
       <HeroSection />
-      <IntroSection />
+      {/* <IntroSection /> */}
       <ServicesShowcase />
       <ContactBand />
     </>

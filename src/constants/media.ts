@@ -12,16 +12,30 @@
 export const MEDIA = {
   /** Home hero background photo (STOCK). */
   heroImage: "/images/hero-african-crew.jpg",
-  /** Home hero loop: muted MP4, 10–15 s, under ~3 MB (STOCK: the template demo clip; replace with Nigat footage). */
+  /** Home hero loop: muted MP4, 10 to 15 s, under ~3 MB (STOCK: the template demo clip; replace with Nigat footage). */
   heroVideo: "/videos/home-hero.mp4" as string | null,
 
-  /** Inner-page banner photo (STOCK). */
-  pageHeaderImage: "/images/page-header-african-crew.jpg",
-  /** Services page banner loop: muted MP4, 10–15 s, under ~3 MB. */
+  /**
+   * Inner-page banner photos (STOCK). Use landscape photos of about 16:9
+   * (e.g. 1920 x 1080): on laptop and desktop screens the whole photo shows.
+   */
+  pageHeaderImage: "/images/page-hero.jpg",
+  servicesHeaderImage: "/images/service-page-hero.jpg",
+  contactHeaderImage: "/images/contact-us-page-hero.jpg",
+  /**
+   * Focal point of each banner photo ("x% y%"): the part kept in view when a
+   * narrow screen (phones) has to trim the sides of the photo.
+   */
+  pageHeaderFocus: "72% 60%",
+  servicesHeaderFocus: "62% 65%",
+  contactHeaderFocus: "50% 50%",
+  /** Link-preview image for social apps and search results (1200 x 630). */
+  shareImage: "/images/og-image.jpg",
+  /** Services page banner loop: muted MP4, 10 to 15 s, under ~3 MB. */
   servicesVideo: null as string | null,
 
   /** Home intro and About "Our story" photo (STOCK). */
-  aboutImage: "/images/about-african-engineer.jpg",
+  aboutImage: "/images/logo.png",
   /** About "Mission / Vision / Values" photo (STOCK). */
   missionImage: "/images/mission-african-builder.jpg",
 

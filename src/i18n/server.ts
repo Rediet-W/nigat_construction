@@ -21,7 +21,14 @@ export const getLocale = cache(async (): Promise<Locale> => {
 /** Translations for the current visitor's language. Use in Server Components. */
 export const getDictionary = cache(async (): Promise<Dictionary> => dictionaries[await getLocale()]());
 
-/** `generateMetadata` for a page whose browser-tab title comes from `meta.titles`. */
-export function pageMetadata(key: keyof Dictionary["meta"]["titles"]) {
-  return async (): Promise<Metadata> => ({ title: (await getDictionary()).meta.titles[key] });
+/**
+ * `generateMetadata` for a page whose browser-tab title comes from `meta.titles`.
+ * `path` (omit for the 404 page) becomes the canonical URL (resolved against SITE.url by the root layout's
+ * metadataBase). Both languages share one URL, so there is one canonical per page.
+ */
+export function pageMetadata(key: keyof Dictionary["meta"]["titles"], path?: string) {
+  return async (): Promise<Metadata> => ({
+    title: (await getDictionary()).meta.titles[key],
+    ...(path && { alternates: { canonical: path } }),
+  });
 }

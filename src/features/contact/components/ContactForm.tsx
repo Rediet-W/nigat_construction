@@ -48,7 +48,6 @@ function errorFor(el: FieldElement): string {
  * through the `submitEnquiry` Server Action.
  */
 export function ContactForm({ children, ...props }: Omit<ComponentProps<"form">, "onSubmit" | "action">) {
-  const { dict } = useI18n();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>(null);
   const [pending, startTransition] = useTransition();
@@ -93,9 +92,9 @@ export function ContactForm({ children, ...props }: Omit<ComponentProps<"form">,
   return (
     <FormContext.Provider value={value}>
       <form noValidate onSubmit={handleSubmit} {...props}>
+        {/* No label text: nothing here may ever be seen or read out to a visitor. */}
         <div className="form-honeypot" aria-hidden="true">
-          <label htmlFor={`${props.id ?? "form"}-${HONEYPOT_FIELD}`}>{dict.form.honeypot}</label>
-          <input id={`${props.id ?? "form"}-${HONEYPOT_FIELD}`} name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
+          <input name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
         </div>
         {children}
       </form>

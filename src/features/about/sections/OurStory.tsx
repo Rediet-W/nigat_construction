@@ -22,14 +22,24 @@ export async function OurStory() {
           <div className="col-lg-6">
             <SectionTitle subtitle={t.subtitle} title={t.title} />
             {t.paragraphs.map((paragraph, index) => (
-              <p key={paragraph} className="about-story-text wow fadeInUp" data-wow-delay={wowDelay(index + 1)}>
+              <p
+                key={paragraph}
+                className="about-story-text wow fadeInUp"
+                data-wow-delay={wowDelay(index + 1)}
+              >
                 {paragraph}
               </p>
             ))}
           </div>
           <div className="col-lg-6">
             <figure className="about-story-image image-anime reveal">
-              <Image src={MEDIA.aboutImage} alt="" width={1200} height={900} sizes="(min-width: 992px) 50vw, 100vw" />
+              <Image
+                src={MEDIA.aboutImage}
+                alt={dict.images.logo}
+                width={385}
+                height={230}
+                sizes="(min-width: 992px) 50vw, 100vw"
+              />
             </figure>
           </div>
         </div>
@@ -37,10 +47,20 @@ export async function OurStory() {
         {MILESTONES.length > 0 && (
           <ol className="story-timeline" aria-label={t.timelineLabel}>
             {MILESTONES.map((milestone, index) => (
-              <li key={milestone.year} className="story-milestone wow fadeInUp" data-wow-delay={wowDelay(index)}>
+              <li
+                key={milestone.year}
+                className="story-milestone wow fadeInUp"
+                data-wow-delay={wowDelay(index)}
+              >
                 {milestone.image && (
                   <figure className="story-milestone-image">
-                    <Image src={milestone.image} alt="" width={600} height={400} sizes="(min-width: 992px) 20vw, 50vw" />
+                    <Image
+                      src={milestone.image}
+                      alt={pick(milestone.text, locale)}
+                      width={600}
+                      height={400}
+                      sizes="(min-width: 992px) 20vw, 50vw"
+                    />
                   </figure>
                 )}
                 <span className="story-milestone-year">{milestone.year}</span>

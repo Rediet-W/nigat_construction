@@ -5,7 +5,9 @@ type Overrides<T> = Readonly<Record<string, Partial<T>>>;
 
 export interface ContentOverrides {
   services: Overrides<Pick<Service, "title">>;
-  categories: Overrides<Pick<ServiceCategory, "title" | "summary" | "description">>;
+  categories: Overrides<
+    Pick<ServiceCategory, "title" | "summary" | "description" | "imageAlt">
+  >;
 }
 
 interface PageText {
@@ -22,7 +24,7 @@ interface TitledText {
 
 /**
  * English UI text. This file defines the shape every other language must match
- * (see am.ts) — add a key here first, then translate it there.
+ * (see am.ts): add a key here first, then translate it there.
  *
  * Copy marked DRAFT was written by the web team from what we know about Nigat;
  * it must be approved (or rewritten) by Nigat before launch.
@@ -50,16 +52,21 @@ export const en = {
     language: "Language",
     home: "Home",
     breadcrumb: "Breadcrumb",
-    getQuote: "Get a Quote",
+    /** The one call-to-action label used on every quote button. */
     requestQuote: "Request a Quote",
     toggleMenu: "Toggle menu",
     backToTop: "Back to top",
     learnMore: "Learn more",
     allServices: "All services",
-    address: "Addis Ababa",
-    /** Ethiopian clock 3:00–11:00 = 9:00 AM–5:00 PM international time. */
-    hours: "9:00 AM – 5:00 PM",
-    copyright: "Copyright © 2026 Nigat Fanawi Trading PLC. All Rights Reserved.",
+    /** CONFIRM WITH NIGAT: add the street name or a landmark, e.g. "Bole Road, near ... , Addis Ababa". */
+    address: "Addis Ababa, Ethiopia",
+    /** CONFIRM WITH NIGAT: working days. Ethiopian clock 3:00 to 11:00 = 9:00 AM to 5:00 PM. */
+    hours: "Mon to Sat, 9:00 AM to 5:00 PM",
+    /** Labels for the two phone lines (CONFIRM WITH NIGAT which line is which). */
+    phoneSales: "Sales",
+    phoneSite: "Site & projects",
+    copyright:
+      "Copyright © 2026 Nigat Fanawi Trading PLC. All Rights Reserved.",
   },
   nav: {
     home: "Home",
@@ -72,7 +79,7 @@ export const en = {
     ourServices: "Our Services",
   },
   group: {
-    tagline: "Nigat Fanawi Trading PLC — one parent company, three sectors.",
+    tagline: "Nigat Fanawi Trading PLC: one parent company, three sectors.",
     youAreHere: "You are here",
     sectors: "Nigat Group sectors",
   },
@@ -84,15 +91,16 @@ export const en = {
     message: "Tell us about your project (location, size, timing)",
     send: "Send Request",
     sending: "Sending…",
-    honeypot: "Leave this field empty",
     errors: {
       name: "Please enter your name.",
       phone: "Please enter a valid phone number, e.g. 0911 234 567.",
       message: "Please write a short message (at least 10 characters).",
     },
     sent: "Thank you! We have received your request and will call you back.",
-    notConfigured: "Online requests are not switched on yet. Please call us or message us on Telegram or WhatsApp.",
-    failed: "Your request could not be sent. Please try again, or call us directly.",
+    notConfigured:
+      "Online requests are not switched on yet. Please call us or message us on Telegram or WhatsApp.",
+    failed:
+      "Your request could not be sent. Please try again, or call us directly.",
   },
   contact: {
     subtitle: "Contact Us",
@@ -106,8 +114,11 @@ export const en = {
   map: {
     subtitle: "Visit Our Office",
     title: "Visit our office in Addis Ababa",
-    description: "Please call before you come so the right person is there to meet you.",
+    description:
+      "Please call before you come so the right person is there to meet you.",
     iframeTitle: "Our office location on Google Maps",
+    addressLabel: "Address",
+    directions: "Get directions",
   },
   /** Home hero. DRAFT headline in Nigat's voice. */
   hero: {
@@ -132,10 +143,12 @@ export const en = {
   servicesShowcase: {
     subtitle: "Our Services",
     title: "What we build and finish",
-    description: "Four areas of work, each handled by our own crews. Choose one to see what it includes.",
+    description:
+      "Four areas of work, each handled by our own crews. Choose one to see what it includes.",
   },
   servicesPage: {
-    intro: "Ceilings, floors, walls, joinery and renovation, handled by one team.",
+    intro:
+      "Ceilings, floors, walls, joinery and renovation, handled by one team.",
     subtitle: "What We Do",
     title: "Four areas of work, one team",
     includes: "Includes",
@@ -145,9 +158,18 @@ export const en = {
     subtitle: "How We Work",
     title: "Three simple steps",
     steps: [
-      { title: "Consult", text: "Call or message us. We visit the site, listen to what you need and take measurements." },
-      { title: "Plan & quote", text: "You receive a clear scope, timeline and price to approve before any work starts." },
-      { title: "Build & hand over", text: "Our crew does the work, keeps the site tidy and walks you through the finished space." },
+      {
+        title: "Consult",
+        text: "Call or message us. We visit the site, listen to what you need and take measurements.",
+      },
+      {
+        title: "Plan & quote",
+        text: "You receive a clear scope, timeline and price to approve before any work starts.",
+      },
+      {
+        title: "Build & hand over",
+        text: "Our crew does the work, keeps the site tidy and walks you through the finished space.",
+      },
     ] as TitledText[],
   },
   categoryPage: {
@@ -156,7 +178,7 @@ export const en = {
   },
   /** Closing contact band on every page. */
   contactBand: {
-    subtitle: "Get a Quote",
+    subtitle: "Request a Quote",
     title: "Tell us about your project",
     description:
       "Call us, message us on Telegram or WhatsApp, or send the short form and we will call you back within one working day.",
@@ -168,7 +190,7 @@ export const en = {
   /** About page story. DRAFT until Nigat sends the founding story and milestones. */
   story: {
     subtitle: "Our Story",
-    title: "Built in Addis Ababa",
+    title: "From first site visit to handover",
     paragraphs: [
       "Nigat Fanawi Construction is part of Nigat Fanawi Trading PLC, an Ethiopian company working in construction, vehicle importing and export trade.",
       "Our construction team focuses on the finishing and fit-out works that turn a structure into a space people can use: ceilings, floors, walls, joinery and renovation.",
@@ -183,7 +205,8 @@ export const en = {
     missionText:
       "To deliver finishing and building works in Ethiopia that are well made, safe and on time, with clear pricing and honest communication from the first visit to handover.",
     vision: "Vision",
-    visionText: "To be the finishing and fit-out contractor that homeowners and businesses in Ethiopia recommend first.",
+    visionText:
+      "To be the finishing and fit-out contractor that homeowners and businesses in Ethiopia recommend first.",
     values: "Values",
     valueList: [
       { title: "Quality", text: "We do the work properly the first time." },
@@ -195,7 +218,17 @@ export const en = {
   notFound: {
     title: "Oops! Page not found",
     description: "The page you are looking for does not exist.",
-    back: "Back To Homepage",
+    back: "Back to Homepage",
+  },
+  /** Alt text: what each photo shows, for screen readers and search engines. */
+  images: {
+    logo: "Nigat Fanawi Construction logo",
+    pageHeader: "Tower crane over a building site in Addis Ababa at sunset",
+    servicesHeader: "Site engineers in hard hats reviewing drawings on a building site",
+    contactHeader: "Earth-moving machines and crews at work on a large construction site",
+    share: "Nigat Fanawi Construction: a building site in Addis Ababa",
+    mission: "Builder in a hard hat stacking timber on site",
+    notFound: "Illustration of a 404 error screen with two construction workers",
   },
   /** English is the source text in src/constants, so nothing to override. */
   content: { services: {}, categories: {} } as ContentOverrides,

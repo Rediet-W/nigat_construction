@@ -4,11 +4,13 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 import { SITE } from "@/constants/site";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const FADE_MS = 600;
 
 /** Full-screen loader shown on first page load; fades out once the window has loaded. */
 export function Preloader() {
+  const { dict } = useI18n();
   const [state, setState] = useState<"visible" | "fading" | "hidden">("visible");
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export function Preloader() {
       <div className="loading-container">
         <div className="loading" />
         <div id="loading-icon">
-          <Image src={SITE.logo} alt="" width={66} height={41} preload />
+          <Image src={SITE.logo} alt={dict.images.logo} width={66} height={41} preload />
         </div>
       </div>
     </div>

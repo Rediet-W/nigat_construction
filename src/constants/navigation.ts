@@ -29,7 +29,8 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
   },
   {
     label: "Facebook",
-    href: "https://web.facebook.com/profile.php?id=61596065924984",
+    /** TODO: replace with the Facebook Page's clean address (facebook.com/<page-name>) once created. */
+    href: "https://www.facebook.com/profile.php?id=61596065924984",
     icon: "fa-brands fa-facebook-f",
   },
 ];

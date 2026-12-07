@@ -21,7 +21,11 @@ export async function ServicesShowcase() {
       <div className="container">
         <div className="row section-row align-items-end">
           <div className="col-lg-7">
-            <SectionTitle subtitle={t.subtitle} title={t.title} description={t.description} />
+            <SectionTitle
+              subtitle={t.subtitle}
+              title={t.title}
+              description={t.description}
+            />
           </div>
           <div className="col-lg-5">
             <div className="section-btn wow fadeInUp" data-wow-delay="0.2s">
@@ -42,13 +46,19 @@ export async function ServicesShowcase() {
             >
               <Image
                 src={category.image}
-                alt=""
+                alt={category.imageAlt}
                 fill
-                sizes={index === 0 ? "(min-width: 992px) 50vw, 100vw" : "(min-width: 992px) 25vw, 100vw"}
+                sizes={
+                  index === 0
+                    ? "(min-width: 992px) 50vw, 100vw"
+                    : "(min-width: 992px) 25vw, 100vw"
+                }
               />
               <span className="service-bento-content">
                 <span className="service-bento-title">{category.title}</span>
-                <span className="service-bento-summary">{category.summary}</span>
+                <span className="service-bento-summary">
+                  {category.summary}
+                </span>
               </span>
               <span className="service-bento-arrow" aria-hidden="true">
                 <i className="fa-solid fa-arrow-right" />
